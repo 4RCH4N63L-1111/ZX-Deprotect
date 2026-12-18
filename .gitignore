@@ -1,0 +1,6 @@
+# Spectrum ROMs are Amstrad copyright: kept locally, not in the repository
+roms/*.rom
+*.o
+*.part
+zxdeprotect
+test/z80test
