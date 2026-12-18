@@ -94,7 +94,9 @@ fails on the +2 or +3.  For several tapes: 0 if every tape converted, else 1.
 Unzip them first, then convert the folder:
 
     unzip '*.zip'
-    ./zxdeprotect -r roms/48.rom --xr roms/plus2-1.rom --xrom0 roms/plus2-0.rom --p3 roms/plus3-41- *.tzx *.tap
+    ./zxdeprotect -r roms/48.rom --xr roms/plus2-1.rom --xrom0 roms/plus2-0.rom --p3 roms/plus3-41- *.tzx
+
+Use `*.tap` as well (or instead) when the zips held .tap files.
 
 ## Supported loaders
 
