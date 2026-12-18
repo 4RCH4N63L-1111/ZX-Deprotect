@@ -89,13 +89,12 @@ fails on the +2 or +3.  For several tapes: 0 if every tape converted, else 1.
 | `--identify` | name the loader only |
 | `-h`, `--help` | every option, including the ones for difficult tapes |
 
-### Converting a whole archive of zips
+### Tapes in zip files
 
-`wos_archive_scan.sh` works through a folder tree of game zips (for example a local copy of the World of Spectrum
-archive): it unpacks one game at a time, converts every tape that uses a supported loader, and puts the TAPs in an
-output folder.  Given `-0`, `-1` and `-3` (the +2 and +3 ROMs) it can also delete each zip whose tapes all converted
-and passed every check - keep a copy of the archive, or use `-n` (dry run) first.  See the top of the script for its
-options.
+Unzip them first, then convert the folder:
+
+    unzip '*.zip'
+    ./zxdeprotect -r roms/48.rom --xr roms/plus2-1.rom --xrom0 roms/plus2-0.rom --p3 roms/plus3-41- *.tzx *.tap
 
 ## Supported loaders
 
@@ -286,7 +285,6 @@ A 48K game in interrupt mode 2 whose vector is read from the ROM (I below 40) ge
 holds its own code where the 48K ROM has spare FF bytes (Tomahawk: I=39, FF FF on the 48K and +2, 00 21 on the +3, so the game
 jumps into BASIC).  With `--p3` the converter gives such a game an I whose bytes are the same on every model: a ROM page where
 all the ROMs agree (Tomahawk: 3B), else a RAM page holding the same bytes that the game never writes.
-`wos_archive_scan.sh -3 PREFIX` adds `--p3`.
 
 ### Speedlock Associates (Dan Dare II)
 
