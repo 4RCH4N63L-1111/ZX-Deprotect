@@ -43,6 +43,8 @@ Convert one tape and check it on all three machines (recommended):
 
     ./zxdeprotect -r roms/48.rom --xr roms/plus2-1.rom --xrom0 roms/plus2-0.rom --p3 roms/plus3-41- game.tzx
 
+![Terminal output: Air Traffic Control.tzx, a Mikro-Gen Hyper-Loading tape, converted to a TAP that passes the 48K, +2 and +3 checks](images/conversion.png)
+
 Convert every tape in a folder - give a wildcard; each tape is converted in turn and a table follows:
 
     ./zxdeprotect -r roms/48.rom --xr roms/plus2-1.rom --xrom0 roms/plus2-0.rom --p3 roms/plus3-41- *.tzx
